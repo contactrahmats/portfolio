@@ -20,7 +20,7 @@ export const hero = {
   greeting: "Hi, I'm",
   name: 'Rahmat Syawaludin',
   hook: 'The training people actually finish. And remember.',
-  roleLine: 'Learning & Development Specialist · Instructional Designer · Trainer — 3+ years, Indonesia',
+  roleLine: 'Learning & Development Specialist · Instructional Designer · Trainer · Indonesia',
   ctas: [
     { label: 'View Work', href: '#case-studies', style: 'primary' },
     { label: 'Resumé', href: 'https://drive.google.com/file/d/1-2igf2luJsMVtNlFo-W2X5kLxV7RHmle/view?usp=sharing', style: 'amber', external: true },
