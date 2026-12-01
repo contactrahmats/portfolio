@@ -1,4 +1,6 @@
+import { useLanguage } from '../i18n/LanguageContext'
 export default function ProjectCard({ project, kind, onClick }) {
+  const { t: ui } = useLanguage()
   return (
     <button
       id={project.slug}
@@ -10,7 +12,7 @@ export default function ProjectCard({ project, kind, onClick }) {
           <img src={project.photo} alt={project.title} className="w-full h-full object-cover" />
         ) : (
           <div className="w-full h-full flex items-center justify-center text-faint text-xs">
-            {kind === 'professional' ? 'Photo placeholder' : 'Screenshot placeholder'}
+            {kind === 'professional' ? ui.photoPlaceholder : ui.screenshotPlaceholder}
           </div>
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-indigo/20 to-transparent" />

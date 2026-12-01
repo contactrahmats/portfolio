@@ -1,15 +1,16 @@
-import { education } from '../data/content'
+import { useLanguage } from '../i18n/LanguageContext'
 
 export default function Education() {
+  const { content: { education }, t: ui } = useLanguage()
   return (
     <section id="education" className="py-24 px-6 md:px-12 bg-offwhite">
       <div className="max-w-5xl mx-auto">
         <div className="mb-12">
           <div className="text-xs font-bold uppercase tracking-wide text-indigo bg-indigo/10 inline-block px-3 py-1 rounded-full mb-4">
-            Academic Background
+            {ui.academicBackground}
           </div>
           <h2 className="font-display font-extrabold text-ink text-[clamp(1.9rem,3.5vw,2.8rem)] leading-tight">
-            Education
+            {ui.education}
           </h2>
         </div>
 
@@ -59,7 +60,7 @@ export default function Education() {
     rel="noopener noreferrer"
     className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-indigo hover:text-indigo-dark"
   >
-    View Credentials ↗
+    {ui.viewCredentials} ↗
   </a>
 )}
           

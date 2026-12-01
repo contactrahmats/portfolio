@@ -1,4 +1,4 @@
-import { hero } from '../data/content'
+import { useLanguage } from '../i18n/LanguageContext'
 import SignalMotif from './SignalMotif'
 
 const CTA_STYLES = {
@@ -8,6 +8,7 @@ const CTA_STYLES = {
 }
 
 export default function Hero() {
+  const { content: { hero } } = useLanguage()
   return (
     <section
       id="hero"

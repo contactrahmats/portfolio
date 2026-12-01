@@ -1,19 +1,20 @@
-import { skills, certifications } from '../data/content'
+import { useLanguage } from '../i18n/LanguageContext'
 
 export default function Skills() {
+  const { content: { skills, certifications }, t } = useLanguage()
   return (
     <section id="skills" className="py-24 px-6 md:px-12 bg-indigo">
       <div className="max-w-5xl mx-auto">
         <div className="mb-12">
           <div className="text-xs font-bold uppercase tracking-wide text-white/80 bg-white/15 inline-block px-3 py-1 rounded-full mb-4">
-            Capabilities
+            {t.capabilities}
           </div>
           <h2 className="font-display font-extrabold text-white text-[clamp(1.9rem,3.5vw,2.8rem)] leading-tight">
-            Skills &amp; Tools
+            {t.skillsTitle}
           </h2>
         </div>
 
-        <div className="mb-4 text-xs font-bold uppercase tracking-wide text-amber">Core</div>
+        <div className="mb-4 text-xs font-bold uppercase tracking-wide text-amber">{t.core}</div>
         <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3 mb-12">
           {skills.core.map((s) => (
             <div
@@ -25,7 +26,7 @@ export default function Skills() {
           ))}
         </div>
 
-        <div className="mb-4 text-xs font-bold uppercase tracking-wide text-white/60">Familiar With</div>
+        <div className="mb-4 text-xs font-bold uppercase tracking-wide text-white/60">{t.familiarWith}</div>
         <div className="flex flex-wrap gap-2 mb-12">
           {skills.familiar.map((s) => (
             <span
@@ -37,7 +38,7 @@ export default function Skills() {
           ))}
         </div>
 
-        <div className="mb-4 text-xs font-bold uppercase tracking-wide text-amber">Certifications</div>
+        <div className="mb-4 text-xs font-bold uppercase tracking-wide text-amber">{t.certifications}</div>
         <div className="flex flex-wrap gap-3">
           {certifications.map((c) => (
             <a

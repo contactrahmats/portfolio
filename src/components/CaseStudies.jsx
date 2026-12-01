@@ -1,3 +1,4 @@
+import { useLanguage } from '../i18n/LanguageContext'
 import { useEffect } from 'react'
 import { caseStudies } from '../data/content'
 import { closeItem, openItem, useOpenSlug } from '../lib/view'
@@ -7,6 +8,7 @@ import CaseStudyModal from './CaseStudyModal'
 const setOpenIndex = (i) => openItem('work', caseStudies[i]?.slug)
 
 export default function CaseStudies() {
+  const { content: { caseStudies: localized }, t } = useLanguage()
   const openSlug = useOpenSlug('work')
   const found = caseStudies.findIndex((cs) => cs.slug === openSlug)
   const openIndex = found === -1 ? null : found
@@ -27,15 +29,15 @@ export default function CaseStudies() {
       <div className="max-w-5xl mx-auto">
         <div className="mb-14">
           <div className="text-xs font-bold uppercase tracking-wide text-amber-dark bg-amber/15 inline-block px-3 py-1 rounded-full mb-4">
-            Selected Work
+            {t.selectedWork}
           </div>
           <h2 className="font-display font-extrabold text-ink text-[clamp(1.9rem,3.5vw,2.8rem)] leading-tight">
-            Featured Case Studies
+            {t.featuredCaseStudies}
           </h2>
         </div>
 
         <div className="flex flex-col gap-6">
-          {caseStudies.map((cs, i) => (
+          {localized.map((cs, i) => (
             <button
               key={cs.slug}
               onClick={() => setOpenIndex(i)}
@@ -48,7 +50,7 @@ export default function CaseStudies() {
                   <img src={cs.photo} alt={cs.title} className="w-full h-full object-cover" />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center text-faint text-xs">
-                    Photo placeholder
+                    {t.photoPlaceholder}
                   </div>
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-indigo/25 to-transparent" />
@@ -83,7 +85,7 @@ export default function CaseStudies() {
                 </div>
 
                 <span className="text-sm font-bold text-indigo group-hover:text-indigo-dark inline-flex items-center gap-1">
-                  Read the Full Story →
+                  {t.readStory} →
                 </span>
               </div>
             </button>

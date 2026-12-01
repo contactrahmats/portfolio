@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { caseStudies } from '../data/content'
+import { useLanguage } from '../i18n/LanguageContext'
 
 export default function CaseStudyModal({ index, onClose, onNavigate }) {
+  const { content: { caseStudies }, t } = useLanguage()
   const cs = caseStudies[index]
   const scrollRef = useRef(null)
   const stageRefs = useRef([])
@@ -56,7 +57,7 @@ export default function CaseStudyModal({ index, onClose, onNavigate }) {
         {/* close button */}
         <button
           onClick={onClose}
-          aria-label="Close case study"
+          aria-label={t.closeCaseStudy}
           className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-white/90 shadow-soft flex items-center justify-center text-ink hover:bg-white"
         >
           ✕
@@ -70,7 +71,7 @@ export default function CaseStudyModal({ index, onClose, onNavigate }) {
               <img src={cs.photo} alt={cs.title} className="w-full h-full object-cover" />
             ) : (
               <div className="w-full h-full flex items-center justify-center text-faint text-sm">
-                Photo placeholder
+                {t.photoPlaceholder}
               </div>
             )}
             <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-ink/10 to-transparent" />
@@ -155,7 +156,7 @@ export default function CaseStudyModal({ index, onClose, onNavigate }) {
                   rel="noopener noreferrer"
                   className="text-sm font-bold text-indigo hover:text-indigo-dark"
                 >
-                  View Source ↗
+                  {t.viewSource} ↗
                 </a>
               ) : (
                 <span />
@@ -165,7 +166,7 @@ export default function CaseStudyModal({ index, onClose, onNavigate }) {
                 onClick={() => onNavigate(nextIndex)}
                 className="text-sm font-bold text-ink hover:text-indigo inline-flex items-center gap-1"
               >
-                Next Case Study: {caseStudies[nextIndex].title} →
+                {t.nextCaseStudy}: {caseStudies[nextIndex].title} →
               </button>
             </div>
           </div>

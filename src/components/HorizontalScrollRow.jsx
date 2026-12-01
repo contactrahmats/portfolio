@@ -1,6 +1,8 @@
+import { useLanguage } from '../i18n/LanguageContext'
 import { useEffect, useRef, useState } from 'react'
 
 export default function HorizontalScrollRow({ children, itemCount }) {
+  const { t } = useLanguage()
   const trackRef = useRef(null)
   const [active, setActive] = useState(0)
 
@@ -51,7 +53,7 @@ export default function HorizontalScrollRow({ children, itemCount }) {
         <button
           onClick={() => scrollBy(-1)}
           disabled={active === 0}
-          aria-label="Previous"
+          aria-label={t.previous}
           className="w-8 h-8 rounded-full border border-hairline flex items-center justify-center text-ink disabled:opacity-30 hover:border-indigo transition-colors"
         >
           ←
@@ -61,7 +63,7 @@ export default function HorizontalScrollRow({ children, itemCount }) {
             <button
               key={i}
               onClick={() => scrollToIndex(i)}
-              aria-label={`Go to item ${i + 1}`}
+              aria-label={`${t.goToItem} ${i + 1}`}
               className={`w-1.5 h-1.5 rounded-full transition-colors ${
                 i === active ? 'bg-amber' : 'bg-hairline'
               }`}
@@ -71,7 +73,7 @@ export default function HorizontalScrollRow({ children, itemCount }) {
         <button
           onClick={() => scrollBy(1)}
           disabled={active === itemCount - 1}
-          aria-label="Next"
+          aria-label={t.next}
           className="w-8 h-8 rounded-full border border-hairline flex items-center justify-center text-ink disabled:opacity-30 hover:border-indigo transition-colors"
         >
           →

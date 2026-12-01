@@ -1,13 +1,14 @@
-import { about } from '../data/content'
+import { useLanguage } from '../i18n/LanguageContext'
 
 export default function About() {
+  const { content: { about }, t } = useLanguage()
   return (
     <section id="about" className="py-24 px-6 md:px-12 bg-white">
       <div className="max-w-5xl mx-auto grid md:grid-cols-[1fr,1.6fr] gap-12 md:gap-20">
         {/* sticky left column */}
         <div className="md:sticky md:top-28 self-start">
           <div className="text-xs font-bold uppercase tracking-wide text-indigo bg-indigo/10 inline-block px-3 py-1 rounded-full mb-6">
-            Profile
+            {t.profile}
           </div>
 
           {about.photo ? (
@@ -21,7 +22,7 @@ export default function About() {
             />
           ) : (
             <div className="w-36 h-36 md:w-48 md:h-48 rounded-full border-4 border-hairline mb-6 bg-offwhite flex items-center justify-center text-xs text-faint text-center px-4">
-              Photo placeholder
+              {t.photoPlaceholder}
             </div>
           )}
 

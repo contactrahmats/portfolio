@@ -1,4 +1,4 @@
-import { experience } from '../data/content'
+import { useLanguage } from '../i18n/LanguageContext'
 
 const DOT_COLOR = {
   ld: 'bg-indigo',
@@ -7,12 +7,7 @@ const DOT_COLOR = {
   tech: 'bg-[#7c6fda]',
 }
 
-const LEGEND = [
-  { key: 'ld', label: 'Learning & Instructional Design' },
-  { key: 'edu', label: 'Teaching & Education' },
-  { key: 'org', label: 'Organisation & Leadership' },
-  { key: 'tech', label: 'Technology' },
-]
+const LEGEND = ['ld', 'edu', 'org', 'tech']
 
 const FLAGSHIP_SLUGS = ['e-purchasing', 'babar-kalesang', 'monash-capstone', 'ar-manner']
 
@@ -35,23 +30,24 @@ function handleTimelineClick(linkTo) {
 }
 
 export default function ExperienceTimeline() {
+  const { content: { experience }, t } = useLanguage()
   return (
     <section id="experience" className="py-24 px-6 md:px-12 bg-white">
       <div className="max-w-4xl mx-auto">
         <div className="mb-8">
           <div className="text-xs font-bold uppercase tracking-wide text-teal-dark bg-teal/10 inline-block px-3 py-1 rounded-full mb-4">
-            Career Journey
+            {t.careerJourney}
           </div>
           <h2 className="font-display font-extrabold text-ink text-[clamp(1.9rem,3.5vw,2.8rem)] leading-tight">
-            Experience
+            {t.experience}
           </h2>
         </div>
 
         <div className="flex flex-wrap gap-x-6 gap-y-2 mb-12">
-          {LEGEND.map((l) => (
-            <div key={l.key} className="flex items-center gap-2 text-xs font-semibold text-muted uppercase tracking-wide">
-              <span className={`w-2.5 h-2.5 rounded-full ${DOT_COLOR[l.key]}`} />
-              {l.label}
+          {LEGEND.map((key) => (
+            <div key={key} className="flex items-center gap-2 text-xs font-semibold text-muted uppercase tracking-wide">
+              <span className={`w-2.5 h-2.5 rounded-full ${DOT_COLOR[key]}`} />
+              {t.legend[key]}
             </div>
           ))}
         </div>
@@ -87,7 +83,7 @@ export default function ExperienceTimeline() {
                             onClick={() => handleTimelineClick(e.linkTo)}
                             className="font-bold text-teal-dark hover:text-teal-dark/80 whitespace-nowrap"
                           >
-                            Read the case study →
+                            {t.readCaseStudy} →
                           </button>
                         )}
                       </p>

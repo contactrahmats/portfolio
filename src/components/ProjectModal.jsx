@@ -1,6 +1,8 @@
+import { useLanguage } from '../i18n/LanguageContext'
 import { useEffect } from 'react'
 
 export default function ProjectModal({ project, kind, onClose }) {
+  const { t: ui } = useLanguage()
   useEffect(() => {
     document.body.classList.add('modal-open')
     const onKey = (e) => e.key === 'Escape' && onClose()
@@ -20,7 +22,7 @@ export default function ProjectModal({ project, kind, onClose }) {
       <div className="relative bg-white w-full max-w-md rounded-2xl overflow-hidden shadow-lifted">
         <button
           onClick={onClose}
-          aria-label="Close"
+          aria-label={ui.close}
           className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/90 shadow-soft flex items-center justify-center text-ink hover:bg-white"
         >
           ✕
@@ -31,7 +33,7 @@ export default function ProjectModal({ project, kind, onClose }) {
             <img src={project.photo} alt={project.title} className="w-full h-full object-cover" />
           ) : (
             <div className="w-full h-full flex items-center justify-center text-faint text-xs">
-              {kind === 'professional' ? 'Photo placeholder' : 'Screenshot placeholder'}
+              {kind === 'professional' ? ui.photoPlaceholder : ui.screenshotPlaceholder}
             </div>
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-indigo/25 to-transparent" />
@@ -44,7 +46,7 @@ export default function ProjectModal({ project, kind, onClose }) {
 
           {kind === 'professional' ? (
             <>
-              <div className="text-xs font-bold uppercase tracking-wide text-teal-dark mb-2">Impact</div>
+              <div className="text-xs font-bold uppercase tracking-wide text-teal-dark mb-2">{ui.impact}</div>
               <div className="text-sm font-semibold text-ink mb-5">{project.impact}</div>
               <div className="flex flex-wrap gap-2">
                 {project.tags.map((t) => (
@@ -56,7 +58,7 @@ export default function ProjectModal({ project, kind, onClose }) {
             </>
           ) : (
             <>
-              <div className="text-xs font-bold uppercase tracking-wide text-amber-dark mb-2">Built With</div>
+              <div className="text-xs font-bold uppercase tracking-wide text-amber-dark mb-2">{ui.builtWith}</div>
               <div className="flex flex-wrap gap-2 mb-5">
                 {project.builtWith.map((t) => (
                   <span key={t} className="text-sm font-bold px-3 py-1.5 rounded-full bg-amber/15 text-amber-dark">
@@ -74,7 +76,7 @@ export default function ProjectModal({ project, kind, onClose }) {
               rel="noopener noreferrer"
               className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-indigo text-white text-sm font-bold hover:bg-indigo-dark transition-colors"
             >
-              {kind === 'professional' ? 'View Source' : 'View Live Demo'} ↗
+              {kind === 'professional' ? ui.viewSource : ui.viewDemo} ↗
             </a>
           )}
         </div>

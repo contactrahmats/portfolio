@@ -41,7 +41,7 @@ function initialState() {
   const segment = pathname.replace(/^\/+|\/+$/g, '').toLowerCase()
   if (SOURCE_PATHS.includes(segment)) {
     // Record the tagged entry, then show the clean homepage URL.
-    window.history.replaceState(window.history.state, '', '/' + window.location.hash)
+    window.history.replaceState(window.history.state, '', '/' + window.location.search + window.location.hash)
     return { open: null, view: { route: `/${segment}`, path: `/${segment}` } }
   }
   return { open: null, view: { route: pathname || '/', path: pathname || '/' } }
