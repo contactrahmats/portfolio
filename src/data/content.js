@@ -20,7 +20,7 @@ import epurchasingPlain from './epurchasing-plain.svg'
 export const hero = {
   greeting: "Hi, I'm",
   name: 'Rahmat Syawaludin',
-  hook: 'The training people actually finish. And remember.',
+  hook: 'I find the gap, design the learning, and measure what changed.',
   roleLine: 'Learning & Development Specialist · Instructional Designer · Trainer · Indonesia',
   ctas: [
     { label: 'View Work', href: '#case-studies', style: 'primary' },

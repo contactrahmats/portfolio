@@ -8,7 +8,7 @@ import epurchasing from './epurchasing.id.svg'
 export default {
   hero: {
     greeting: 'Halo, saya',
-    hook: 'Pelatihan yang benar-benar diselesaikan. Dan diingat.',
+    hook: 'Saya temukan kesenjangannya, rancang pembelajarannya, dan ukur perubahannya.',
     // matched by style
     ctas: {
       primary: { label: 'Lihat Karya' },
