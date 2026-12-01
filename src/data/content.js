@@ -14,6 +14,7 @@ import pmdashboard from './pmdashboard.png'
 import ums from './ums.png'
 import campusambassadors from './campusambassadors.png'
 import epurchasing from './epurchasing.svg'
+import epurchasingPlain from './epurchasing-plain.svg'
 
 
 export const hero = {
@@ -58,6 +59,7 @@ export const caseStudies = [
     hook: 'Procurement officers wanted AI to do the work. In a field where the right answer depends on context, AI only helps if you give it that context.',
     badges: ['+34% Post-Test', '4.67/5 Satisfaction'],
     photo: epurchasing,
+    photoNarrow: epurchasingPlain, // popup header on phones
     externalLink: null,
     tags: ['Training Needs Analysis', 'Kirkpatrick L1–L2', 'AI-Assisted Practice', 'Hybrid Delivery', 'Adult Learning', 'Government Procurement'],
     stages: [
@@ -206,7 +208,7 @@ export const professionalWork = [
     title: 'Content Writing at UMS',
     org: 'Universitas Muhammadiyah Surakarta \u00b7 Oct 2022\u2013Aug 2023',
     photo: ums,
-    description: 'Maintained digital academic content for the university website. This team lead UMS into a whole new modern identity in the digital platforms',
+    description: 'Maintained digital academic content for the university website. The team led UMS into a new, modern digital identity.',
     tags: ['Stakeholder Management', 'Team Leadership and Coordination', 'Project Management'],
     impact: 'A well designed website for higher education',
     link: 'https://www.ums.ac.id/',
@@ -343,7 +345,7 @@ export const certifications = [
     title: 'Mental Health First Aid',
     issuer: 'MHFA Australia',
     date: 'Nov 2025',
-    url: 'https://media.licdn.com/dms/image/v2/D4E2DAQHLiUrE324wew/profile-treasury-document-images_1280/B4EZrILql6IQAU-/1/1764295094437?e=1788393600&v=beta&t=zPDhsFZOJqLj_IcRcHcF36Shu6mI8wALQZ7JbBJUIx0',
+    validUntil: 'Nov 2028',
   },
 ]
 

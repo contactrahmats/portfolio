@@ -68,7 +68,10 @@ export default function CaseStudyModal({ index, onClose, onNavigate }) {
           {/* hero photo */}
           <div className="relative h-56 md:h-72 bg-indigo/10">
             {cs.photo ? (
-              <img src={cs.photo} alt={cs.title} className="w-full h-full object-cover" />
+              <picture>
+                {cs.photoNarrow && <source media="(max-width: 767px)" srcSet={cs.photoNarrow} />}
+                <img src={cs.photo} alt={cs.title} className="w-full h-full object-cover" />
+              </picture>
             ) : (
               <div className="w-full h-full flex items-center justify-center text-faint text-sm">
                 {t.photoPlaceholder}

@@ -40,13 +40,17 @@ export default function Skills() {
 
         <div className="mb-4 text-xs font-bold uppercase tracking-wide text-amber">{t.certifications}</div>
         <div className="flex flex-wrap gap-3">
-          {certifications.map((c) => (
-            <a
+          {certifications.map((c) => {
+            // entries without a url show as a plain card
+            const Card = c.url ? 'a' : 'div'
+            const linkProps = c.url ? { href: c.url, target: '_blank', rel: 'noopener noreferrer' } : {}
+            return (
+            <Card
               key={c.title}
-              href={c.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 hover:bg-white/10 hover:border-amber/40 transition-colors"
+              {...linkProps}
+              className={`flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 ${
+                c.url ? 'group hover:bg-white/10 hover:border-amber/40 transition-colors' : ''
+              }`}
             >
               <span className="flex-shrink-0 flex items-center justify-center w-9 h-9 rounded-full bg-amber/15 border border-amber/30">
                 <svg viewBox="0 0 24 24" className="w-4.5 h-4.5 text-amber" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -60,10 +64,12 @@ export default function Skills() {
                 </span>
                 <span className="block text-xs text-white/50">
                   {c.issuer} &middot; {c.date}
+                  {c.validUntil && ` \u00b7 ${t.validUntil} ${c.validUntil}`}
                 </span>
               </span>
-            </a>
-          ))}
+            </Card>
+            )
+          })}
         </div>
       </div>
     </section>
