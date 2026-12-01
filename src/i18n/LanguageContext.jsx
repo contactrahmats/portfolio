@@ -8,7 +8,14 @@ export const LANGUAGES = ['en', 'id']
 const STORAGE_KEY = 'lang'
 const content = { en, id: localize(en, id) }
 
-// Priority: ?lang= in the URL, then the visitor's last choice, then English.
+// The browser's main language usually follows the device setting.
+// "in" is the old code for Indonesian that some Android devices still report.
+function deviceLanguage() {
+  const main = window.navigator.languages?.[0] || window.navigator.language || ''
+  return /^(id|in)\b/i.test(main) ? 'id' : 'en'
+}
+
+// Priority: ?lang= in the URL, then the visitor's last choice, then the device language.
 function initialLanguage() {
   const fromUrl = new URLSearchParams(window.location.search).get('lang')
   if (LANGUAGES.includes(fromUrl)) return fromUrl
@@ -18,7 +25,7 @@ function initialLanguage() {
   } catch {
     // storage unavailable
   }
-  return 'en'
+  return deviceLanguage()
 }
 
 const LanguageContext = createContext(null)
